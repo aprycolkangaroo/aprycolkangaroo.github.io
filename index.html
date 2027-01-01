@@ -27,12 +27,45 @@ h1 span{display:inline-block;animation:rise .7s both;animation-delay:calc(var(--
 .wait{opacity:0;transform:translateY(50px)}
 @keyframes rise{from{opacity:0;transform:translateY(30px)}}@keyframes pop{from{opacity:0;transform:scale(.6)}}@keyframes float{to{translate:0 -14px}}@keyframes shine{to{background-position:300% 0}}
 @media(prefers-color-scheme:light){h1 .grad{background-image:linear-gradient(90deg,#1f8f6e,#2a7fb0,#7a54c4,#c46a35,#c24f7a,#1f8f6e)}}
+</style><style id="glass">
+html{background:var(--bg)}
+body{background:radial-gradient(60vmax 45vmax at 8% -5%,#c8b2eb33,transparent 70%),radial-gradient(55vmax 45vmax at 100% 30%,#98ebd02b,transparent 70%),radial-gradient(55vmax 40vmax at 20% 110%,#f5c6a52b,transparent 70%),var(--bg) fixed!important}
+button:not(.main):not(.book):not(.brand):not(.quiet):not(.chat),input:not([type=checkbox]):not([type=color]),select,textarea,dialog,.gift,.member,.opt,.tile,.fold,.card,section:not(.hero),.msg,#dock{
+  background:color-mix(in srgb,var(--card) 52%,transparent);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid color-mix(in srgb,#fff 18%,var(--edge));box-shadow:inset 0 1px 0 #ffffff2e,0 6px 24px #0000001f}
+.msg.me{background:linear-gradient(135deg,#9fd7f255,#c8b2eb66)}
+button,.tile,.gift{transition:transform .2s,filter .2s}button:active,.tile:active{transform:scale(.96)}
+#dock{position:fixed;left:50%;translate:-50% 0;bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;display:flex;gap:2px;width:min(460px,calc(100% - 16px));padding:6px;border-radius:26px}
+#dock button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:48px;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;font-size:.68rem;color:var(--fg);opacity:.65;border-radius:18px}
+#dock button.on{opacity:1;background:#c8b2eb33!important}#dock svg{width:22px;height:22px}
+body:has(#dock){padding-bottom:86px!important}body:has(#dock) #toast{bottom:96px}
+.appgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+</style>
+<script>
+const ICONPATH={Home:'M3 11l9-8 9 8v9h-6v-6H9v6H3z',SmartList:'M4 5h4v14H4zM10 5h4v14h-4zM16 6l4-1 2 13-4 1z',Skychat:'M4 5h16v11H9l-5 4z',Account:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-9 16-9 16 0',Apps:'M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01'};
+const APPURL={Home:'https://aprycol.com',SmartList:'https://smartlist.aprycol.com',Skychat:'https://skychat.aprycol.com',Account:'https://myaccounts.aprycol.com'};
+const icon=(label,d)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';b.append(label);return b};
+function aprycolApps(){
+  const d=document.createElement('dialog'),g=document.createElement('div'),h=document.createElement('h2');h.textContent='Aprycol apps';g.className='appgrid';
+  for(const [n,u] of Object.entries(APPURL)){const b=icon(n==='Home'?'Aprycol':n==='Account'?'My Accounts':n,ICONPATH[n]);b.style.cssText='display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px';b.firstChild.style.width='26px';b.onclick=()=>location.assign(u);g.append(b)}
+  const x=document.createElement('button');x.type='button';x.textContent='Close';x.onclick=()=>d.close();d.onclose=()=>d.remove();d.append(h,g,x);document.body.append(d);d.showModal();
+}
+if(!window.OWN_DOCK)addEventListener('DOMContentLoaded',()=>{const bar=document.createElement('div');bar.id='dock';
+  for(const n of Object.keys(ICONPATH)){const b=icon(n,ICONPATH[n]);if(APPURL[n]&&new URL(APPURL[n]).hostname===location.hostname)b.className='on';b.onclick=()=>n==='Apps'?aprycolApps():location.assign(APPURL[n]);bar.append(b)}document.body.append(bar)});
+</script>
+<style>.ribbon{overflow:hidden;border-block:1px solid var(--edge);padding:16px 0}.ribbon div{display:flex;gap:48px;width:max-content;animation:run 40s linear infinite;font-size:1.3rem;font-weight:700}.ribbon span:after{content:'✦';margin-left:48px;color:#c8b2eb}@keyframes run{to{translate:-50% 0}}
+.show{max-width:1040px;margin:0 auto;padding:70px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:center;transition:opacity .8s,transform .8s}.show h2{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 12px;line-height:1.1}.show p{color:var(--muted);font-size:1.15rem}.show:nth-child(even) .mock{order:-1}
+.mock{min-height:260px;padding:28px;border-radius:32px;border:1px solid var(--edge);background:color-mix(in srgb,var(--card) 60%,transparent);backdrop-filter:blur(24px);display:flex;flex-wrap:wrap;gap:14px;align-content:center;justify-content:center;box-shadow:0 30px 80px #0004}
+.mock i{font-style:normal;font-size:2.6rem;width:92px;height:116px;border-radius:18px;background:var(--c);display:flex;align-items:center;justify-content:center;animation:float 4s ease-in-out infinite alternate}.mock i:nth-child(2){animation-delay:-1.3s}.mock i:nth-child(3){animation-delay:-2.6s}
+.mock b{flex:0 0 100%;max-width:max-content;margin-right:auto;font-weight:400;padding:10px 16px;border-radius:18px;background:var(--card);border:1px solid var(--edge);animation:float 5s ease-in-out infinite alternate}.mock b.r{margin:0 0 0 auto;background:var(--grad);color:#17131c}
+#sparks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}@media(max-width:620px){.show:nth-child(even) .mock{order:0}}
 </style></head><body><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
 <header><span class="logo" role="img" aria-label="aprycol"></span><a class="sign" href="https://myaccounts.aprycol.com">Sign in</a></header>
 <main><section class="hero"><span class="logo big" aria-hidden="true"></span>
 <h1 id="title"><span style="--i:0">Simplifying</span> <span style="--i:1">life,</span> <br><span class="grad">one app at a time.</span></h1>
 <a class="cta" id="go" href="#apps">Explore the apps ↓</a></section>
-<div class="apps" id="apps"><a class="card reveal" style="--c:#f2b4c8" href="https://smartlist.aprycol.com"><b>🎁</b><strong>SmartList</strong><span>Wishlists that keep the surprise. Friends claim gifts and you never see who.</span><em>Open →</em></a><a class="card reveal" style="--c:#9fd7f2" href="https://skychat.aprycol.com"><b>💬</b><strong>Skychat</strong><span>Message friends and family, with parental controls built in.</span><em>Open →</em></a><a class="card reveal" style="--c:#98ebd0" href="https://myaccounts.aprycol.com"><b>🪪</b><strong>My Accounts</strong><span>One login for your profile, privacy and family.</span><em>Open →</em></a></div></main><div id="bar" aria-hidden="true"><div id="line"></div><div id="glow"></div></div><script>{let tx=0,x=0,d=0;addEventListener('pointermove',e=>tx=e.clientX);const calm=matchMedia('(prefers-reduced-motion:reduce)');(function m(){if(!calm.matches){x+=(tx-x)*.02;d+=.4;for(const id of ['line','glow'])document.getElementById(id).style.backgroundPositionX=(x+d)+'px'}requestAnimationFrame(m)})()}</script>
+<div class="ribbon" aria-hidden="true"><div><span>Wishlists that keep the surprise</span><span>Messages for friends and family</span><span>Parental controls built in</span><span>Deals from your favorite stores</span><span>One account for everything</span><span>Two-factor security</span><span>Wishlists that keep the surprise</span><span>Messages for friends and family</span><span>Parental controls built in</span><span>Deals from your favorite stores</span><span>One account for everything</span><span>Two-factor security</span></div></div>
+<div class="apps" id="apps"><a class="card reveal" style="--c:#f2b4c8" href="https://smartlist.aprycol.com"><b>🎁</b><strong>SmartList</strong><span>Wishlists that keep the surprise. Friends claim gifts and you never see who.</span><em>Open →</em></a><a class="card reveal" style="--c:#9fd7f2" href="https://skychat.aprycol.com"><b>💬</b><strong>Skychat</strong><span>Message friends and family, with parental controls built in.</span><em>Open →</em></a><a class="card reveal" style="--c:#98ebd0" href="https://myaccounts.aprycol.com"><b>🪪</b><strong>My Accounts</strong><span>One login for your profile, privacy and family.</span><em>Open →</em></a></div>
+<div id="shows"><section class="show reveal"><div><h2>Wish for it.</h2><p>Build a list, share one link, and never spoil a surprise.</p></div><div class="mock"><i style="--c:#f2b4c8">🎧</i><i style="--c:#98ebd0">📚</i><i style="--c:#c8b2eb">🧸</i></div></section><section class="show reveal"><div><h2>Talk about it.</h2><p>Skychat keeps your people close, with photos, groups and read receipts.</p></div><div class="mock"><b>Found the perfect gift!</b><b class="r">No spoilers 🤫</b><b>Secret’s safe.</b></div></section><section class="show reveal"><div><h2>Keep it safe.</h2><p>Family controls, two-factor sign-in and private profiles.</p></div><div class="mock"><i style="--c:#9fd7f2">🛡️</i><i style="--c:#f5c6a5">👨‍👩‍👧</i><i style="--c:#98ebd0">🔐</i></div></section></div></main><canvas id="sparks" aria-hidden="true"></canvas><div id="bar" aria-hidden="true"><div id="line"></div><div id="glow"></div></div><script>{let tx=0,x=0,d=0;addEventListener('pointermove',e=>tx=e.clientX);const calm=matchMedia('(prefers-reduced-motion:reduce)');(function m(){if(!calm.matches){x+=(tx-x)*.02;d+=.4;for(const id of ['line','glow'])document.getElementById(id).style.backgroundPositionX=(x+d)+'px'}requestAnimationFrame(m)})()}</script>
 <script>
 fetch('https://smartlist-api.evnhck-32.workers.dev/status',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.online===false){title.textContent='We’re temporarily offline for maintenance.';apps.remove();go.remove();document.querySelector('.sign').remove()}}).catch(()=>{});
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -40,4 +73,12 @@ const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.ta
 document.querySelectorAll('.card').forEach((c,i)=>{if(calm)return;c.classList.add('wait');c.style.transitionDelay=i*.1+'s';seen.observe(c);
   c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transitionDelay='0s';c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');c.style.transform=`rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*10}deg) translateY(-6px)`};
   c.onpointerleave=()=>c.style.transform=''});
+
+if(!calm){
+  document.querySelectorAll('.show').forEach(e=>{e.classList.add('wait');seen.observe(e)});
+  const c=document.getElementById('sparks'),g=c.getContext('2d'),dots=[],colors=['#98ebd0','#9fd7f2','#c8b2eb','#f5c6a5','#f2b4c8'];
+  addEventListener('pointermove',e=>{dots.push({x:e.clientX,y:e.clientY,vx:Math.random()-.5,vy:Math.random()-.7,life:1,c:colors[dots.length%5]});if(dots.length>60)dots.shift()});
+  (function paint(){if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}g.clearRect(0,0,c.width,c.height);
+    for(const d of dots){d.x+=d.vx;d.y+=d.vy;d.life-=.018;if(d.life>0){g.globalAlpha=d.life;g.fillStyle=d.c;g.beginPath();g.arc(d.x,d.y,4*d.life,0,7);g.fill()}}requestAnimationFrame(paint)})();
+}
 </script></body></html>
